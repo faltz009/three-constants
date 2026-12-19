@@ -1,0 +1,7 @@
+sample,comparisons,geometric_mean_absolute_percent,particles
+Below heavy quartet,11,0.0126099111,Muon | Tau | Proton | Neutron | Pion neutral | Pion charged | Kaon neutral | Kaon charged | Strange | Charm | Bottom
+Same sample using published error column,11,0.0126913442,Muon | Tau | Proton | Neutron | Pion neutral | Pion charged | Kaon neutral | Kaon charged | Strange | Charm | Bottom
+Heavy quartet,4,0.131485952,Top | W | Z | Higgs
+All electron ratios,15,0.0235626055,Muon | Tau | Proton | Neutron | Pion neutral | Pion charged | Kaon neutral | Kaon charged | Strange | Charm | Bottom | Top | W | Z | Higgs
+Separate harmonic examples in MeV,5,0.0944449348,Proton | Σ⁰ | D± | J/ψ | Z
+All comparisons including repeated proton and Z,20,0.0333397356,Muon | Tau | Proton | Neutron | Pion neutral | Pion charged | Kaon neutral | Kaon charged | Strange | Charm | Bottom | Top | W | Z | Higgs | Proton | Σ⁰ | D± | J/ψ | Z

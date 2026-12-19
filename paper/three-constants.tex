@@ -1,0 +1,105 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=13mm,top=10mm,bottom=10mm]{geometry}
+\usepackage{amsmath,booktabs,array}
+\usepackage{xcolor}
+\usepackage[skins]{tcolorbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\paperTitle}{Can one geometric structure connect electromagnetism, matter and gravity?}
+\hypersetup{pdftitle={\paperTitle},pdfauthor={Walter Henrique Alves da Silva}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.7pt}
+\definecolor{gold}{HTML}{8D5500}
+\definecolor{goldwash}{HTML}{F7E9CA}
+\definecolor{cobalt}{HTML}{1E40AF}
+\definecolor{soft}{HTML}{394C63}
+\definecolor{rulec}{HTML}{C9D0D8}
+\newcommand{\K}[1]{\colorbox{goldwash}{\textcolor{gold}{$#1$}}}
+\newcommand{\N}[1]{\textcolor{cobalt}{\mathbf{#1}}}
+\newcommand{\sect}[1]{\par\addvspace{5.5pt}{\fontsize{9.4}{11}\selectfont\bfseries\color{soft}#1}\par\nobreak}
+\tcbset{enhanced,colback=black!1.8,colframe=rulec,boxrule=.55pt,arc=2pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=5pt,after skip=4pt}
+\begin{document}
+\fontsize{9.5}{11.5}\selectfont
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+{\fontsize{15.3}{17.5}\selectfont\bfseries\paperTitle\par}
+{\footnotesize\color{soft}Walter Henrique Alves da Silva \enspace$\cdot$\enspace
+\href{https://orcid.org/0009-0001-0857-096X}{ORCID 0009-0001-0857-096X}\par}
+
+The fine-structure constant $\alpha$, the proton-to-electron mass ratio and the Planck-to-electron mass ratio, with $m_{\mathrm{Pl}}=\sqrt{\hbar c/G}$, all follow from one geometric structure: the Hopf tower built from the complex numbers, quaternions and octonions. Euler's identity $e^{i\pi}=-1$ is its first floor; the other floors supply $\zeta(5)$ and the charges. \textbf{No parameter is fitted and no measured value enters.} Every integer is derived below and checked in Lean~4.
+
+\begin{tcolorbox}[left=4pt,right=4pt]
+\centering
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}>{\small}l@{\hspace{5pt}}r@{\hspace{3pt}}c@{\hspace{3pt}}r@{\hspace{2pt}}l@{\hspace{3pt}}>{\small}l@{\hspace{8pt}}>{\small}r@{\hspace{9pt}}>{\small}r@{\hspace{9pt}}>{\small}r@{}}
+ & & & & & & {\scriptsize\color{soft}Computed} & {\scriptsize\color{soft}Measured (CODATA 2022)} & {\scriptsize\color{soft}Difference}\\[-3pt]
+\textbf{Electromagnetism} & $1/\alpha$ & $\simeq$ & $\N{9}$ & \K{\pi^5}$ /e^3$ & {\color{soft}$-\,\ln(\N{9}/\N{4})/(\N{3}\pi)+\cdots$} & $137.035999109$ & {\color{soft}$137.035999177(21)$} & $\mathbf{-0.0000000496\,\%}$\\
+\textbf{Matter} & $m_p/m_e$ & $\simeq$ & $\N{6}$ & \K{\pi^5} & {\color{soft}$+\,\zeta(5)/\N{30}$} & $1836.152672970$ & {\color{soft}$1836.152673426(32)$} & $\mathbf{-0.0000000248\,\%}$\\
+\textbf{Gravity} & $\ln(m_{\mathrm{Pl}}/m_e)$ & $\simeq$ & $(\N{27}/\N{8})$ & \K{\pi^5}$ /e^3$ & {\color{soft}$+\,\zeta(5)/\N{10}+\cdots$} & $51.52783974$ & {\color{soft}$51.527840(11)$} & $\mathbf{+0.000051\,\%}${\scriptsize\ in $G$}
+\end{tabular}
+\end{tcolorbox}
+
+\sect{Where do the integers come from?}
+In Cohl Furey's construction of the Standard Model symmetries from $\mathbb R\subset\mathbb C\subset\mathbb H\subset\mathbb O$, particles respond to \textbf{differences in charge}. Let $Q_F$ be the charge operator on her complex space $V$. Take a neutral singlet $u$ of unit length as the reference, with $Q_Fu=q_0u$. The relative operator $Q$ is unchanged by any common shift of charge.
+\[
+ Qv=[Q_F,|v\rangle\langle u|]u=(Q_F-q_0 I)v,\qquad (Q_F+cI)-(q_0+c)I=Q.
+\]
+The relative charges in elementary units are $(0,0,0,\tfrac13,\tfrac13,\tfrac13,1,1)$. They sum to $t=\mathrm{Tr}\,Q=\N{3}$. Counting the nonzero entries gives $r=\mathrm{rank}\,Q=\N{5}$. Counting all directions gives $d=\dim_{\mathbb C}V=\N{8}$.
+
+\textbf{The same charges from geometry.} Space can be deformed in $3\times3=9$ ways. One of them changes volume. There is no empty space, so removing it leaves $8$ directions. Three of these turn space without changing any length. Three shear it, and two stretch it. Now apply three perpendicular half-turns. A turn never changes a length, so it reads charge $0$. A shear survives one of the three half-turns and reads $\tfrac13$. A stretch survives all three and reads $1$. This gives $(0,0,0,\tfrac13,\tfrac13,\tfrac13,1,1)$, the list in Furey's algebra.
+
+\textbf{From charges to a knot.} Anomaly cancellation fixes every hypercharge once the positron carries charge $1$ (Geng and Marshak 1989): $Y_Q=1/6$, $Y_d=1/3$, $Y_L=-1/2$. Over one shared cycle $1/Y_Q=\N{6}$, the weights $1/3$ and $1/2$ give two and three turns. On $S^3$ the path $(e^{2is},e^{3is})/\sqrt{2}$ traces the $(2,3)$ trefoil with five half-turns along the Hopf fibre.
+
+\sect{Why does $\pi^5$ appear three times and $e^3$ only twice?}
+\textbf{Symmetry and perpendicularity.} On a circle, motion perpendicular to the radius preserves its length. The equation $\dot z=iz$ expresses this right angle. Its solution $z(s)=e^{is}z(0)$ gives the symmetry of a half-turn, $z(\pi)=-z(0)$.
+
+In the model a standing wave of matter carries the Gaussian integral $\int_{\mathbb C^r} e^{-\|z\|^2}\,d^{2r}z=\pi^r$, one $\pi$ per charged complex direction. The two interactions are divided by $e^3$, one factor of $e$ for propagation along each perpendicular axis of space.
+\[
+ \text{Electromagnetism}\quad B=t^2\pi^r/e^t=\N{9}\pi^5/e^3,\qquad
+ \text{Matter}\quad 2t\pi^r=\N{6}\pi^5,\qquad
+ \text{Gravity}\quad (t/d)B=\tfrac{\N{3}}{\N{8}} B.
+\]
+\textbf{Why $3/8$?} Three perpendicular planes through a point divide space into eight octants. In the algebra, $3/8$ is the mean charge per direction. The gravity formula scales the electromagnetic term $B$ by this mean.
+
+\sect{Where do the corrections come from?}
+\textbf{Matter.} Lenz observed $m_p/m_e\simeq6\pi^5$ in 1951. Here $5=r$ and $6=2t$: three rises and three falls, six half-turns, carried twice around the trefoil. On the $S^4$ base of the Hopf map $S^7\to S^4$, the conformal scalar sum at $s=6$ is $[5\zeta(3)+\zeta(5)-7]/3$. Its weight-five term $\zeta(5)/3$, divided over $2r=10$ oriented directions, gives $\zeta(5)/30$ for the proton and, summed over $t=3$ sectors, $\zeta(5)/10$ for gravity.
+
+\textbf{Electromagnetism and gravity.} The inverse square of the up-quark charge $2/3$ gives $9/4$. Each higher coefficient is a count. Each elementary map $|i\rangle\langle j|$ pairs an input with an output. Of the $d^2=\N{64}$ pairs, $3^2+3^2+2^2=22$ preserve charge and $42$ change it. Electromagnetism counts every pair once at second order. Gravity does not see the $12-9=t=3$ generators lost in electroweak symmetry breaking, which leaves $\N{61}$. At third order electromagnetism adds the $dt=24$ direction--charge pairs, $d(d+t)=\N{88}$, and gravity loses the $2r=\N{10}$ oriented directions.
+\[
+ x=\frac1\alpha=B-\frac{\ln(9/4)+64\alpha^2+88\alpha^3}{3\pi},
+ \qquad H=\ln\frac{m_{\mathrm{Pl}}}{m_e}=\frac38 B+\frac{\zeta(5)}{10}+61\alpha^2-10\alpha^3.
+\]
+
+\textbf{The lepton angle.} Koide's relation puts $(\sqrt{m_e},\sqrt{m_\mu},\sqrt{m_\tau})$ at $45^\circ$ to $(1,1,1)$ (Foot 1994). The PDG 2026 masses give $(44.99991\pm0.00022)^\circ$.
+
+\sect{How can I check the three numbers?}
+Start at $x=B$ and update $x$ four times using $\alpha=1/x$. No measured coupling enters this Python calculation. The integer identities, the charge list from three half-turns, the charge counts and the hypercharges fixed by anomaly cancellation are checked in Lean~4 in the repository below.
+\begin{tcolorbox}
+\scriptsize
+\begin{verbatim}
+from math import pi, exp, log, fsum
+q = [0, 0, 0, 1, 1, 1, 3, 3]                       # relative charges in thirds
+t, r, d = sum(q)/3, len(q)-q.count(0), len(q)
+Z = fsum(k**-5 for k in range(1, 10001))
+x = B = t*t*pi**r/exp(t)
+for _ in range(4):
+    x = B - (log(t*t/4) + d*d/x**2 + d*(d+t)/x**3)/(t*pi)
+P = 2*t*pi**r + Z/(2*t*r)
+H = (t/d)*B + Z/(2*r) + (d*d-t)/x**2 - 2*r/x**3
+print(x, P, H)                                      # compare with the three table rows
+\end{verbatim}
+\end{tcolorbox}
+{\scriptsize\color{soft}\textbf{Sources.}
+N.~Furey, \href{https://arxiv.org/pdf/2607.18450\#page=8}{\emph{Standard Model Symmetries and the Nested Embeddings}, arXiv:2607.18450, p.~8}.
+F.~Lenz, \href{https://doi.org/10.1103/PhysRev.82.554.2}{\emph{Phys.~Rev.} 82, 554 (1951)}.
+C.~Q.~Geng and R.~E.~Marshak, \href{https://doi.org/10.1103/PhysRevD.39.693}{\emph{Phys.~Rev.~D} 39, 693 (1989)}. Y.~Koide, \href{https://doi.org/10.1016/0370-2693(83)90644-5}{\emph{Phys.~Lett.~B} 120, 161 (1983)}.
+R.~Foot, \href{https://arxiv.org/abs/hep-ph/9402242}{hep-ph/9402242}.
+W.~H.~Alves da Silva, \href{https://doi.org/10.5281/zenodo.18906682}{\emph{The Shape of Reality}, doi:10.5281/zenodo.18906682}.
+\href{https://physics.nist.gov/cuu/pdf/all.pdf}{CODATA 2022} and \href{https://pdg.lbl.gov/2026/tables/rpp2026-sum-leptons.pdf}{PDG 2026}. \href{https://github.com/faltz009/three-constants}{github.com/faltz009/three-constants}.}
+\end{document}

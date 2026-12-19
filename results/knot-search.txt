@@ -1,0 +1,19 @@
+1. Figure-eight 4_1
+   CS(4_1) = -0.0
+   filling (20, 1) CS = 0.0243127636
+   filling (80, 1) CS = 0.0062383508
+   filling (-80, 1) CS = -0.0062383508
+   filling (160, 1) CS = 0.0031235373
+2. Numerical CS values
+   CS(L6a1) = +0.041666666667   target 1/24   chiral: True
+   CS(L9n6) = -0.083333333333   target -1/12   chiral: True
+3. Simplest shape carrying each 1/CS
+   Table entries: 665 {'contains flat tetrahedra': 16, 'all tetrahedra positively oriented': 636, 'contains degenerate tetrahedra': 13}
+   Tested positive triangulations only, tolerance 1e-8 modulo 1/2, either orientation.
+   1/CS =  2: 4 crossings -> ['K4a1']  (one space: True)
+   1/CS = 24: 6 crossings -> ['L6a1']  (one space: True)
+   1/CS = 12: 9 crossings -> ['L9n6', 'L9n8']  (one space: True)
+   Isometric L9n6 ~ L9n8: True
+4. Closing the trefoil: the two unit surgeries
+   -1 surgery on 3_1: H1 = 0  |pi1| = 120 (Poincare sphere, 2I)
+   +1 surgery on 3_1 is Sigma(2,3,7), whose pi1 is infinite (not enumerated)

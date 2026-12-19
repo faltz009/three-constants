@@ -1,0 +1,6 @@
+name = "three-constants"
+defaultTargets = ["ThreeConstants"]
+
+[[lean_lib]]
+name = "ThreeConstants"
+roots = ["ParticleZooTheorems", "ShellCheck", "FanGeometry", "CarrierOperators"]
