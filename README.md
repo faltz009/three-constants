@@ -2,9 +2,11 @@
 
 Walter Henrique Alves da Silva · December 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25427265.svg)](https://doi.org/10.5281/zenodo.25427265)
+
 The fine-structure constant, the proton-to-electron mass ratio and the strength of gravity, from one set of integers.
 
-- **Paper:** [three-constants.pdf](paper/three-constants.pdf) ([source](paper/three-constants.tex))
+- **Paper:** [10.5281/zenodo.25427265](https://doi.org/10.5281/zenodo.25427265) · [three-constants.pdf](paper/three-constants.pdf) ([source](paper/three-constants.tex))
 - **Lean proofs:** [lean/](lean/) (Lean 4 core, no Mathlib, no `sorry`)
 - **Reproduce:** [checks/](checks/) and [results/](results/), walkthrough in [notes/THREE_CONSTANTS.md](notes/THREE_CONSTANTS.md)
 - **Original paper, with Sam A. Senchal:** [The Shape of Reality](https://github.com/faltz009/whitepapers/tree/main/The%20Shape%20of%20Reality)
@@ -31,4 +33,15 @@ The numerical values with π and e are in [checks/](checks/), the knot invariant
 cd lean && lake build && cd ..
 bash checks/check_three_constants.sh
 python3 checks/reproduce.py
+```
+
+## Cite
+
+```bibtex
+@misc{alvesdasilva_three_constants_2026,
+  title  = {Can one geometric structure connect electromagnetism, matter and gravity?},
+  author = {Alves da Silva, Walter Henrique},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25427265}
+}
 ```
